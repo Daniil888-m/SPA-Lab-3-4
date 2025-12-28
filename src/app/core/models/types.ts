@@ -17,10 +17,14 @@ export interface Color {
   hsl: HSL;
 }
 
-export interface Palette {
+export interface ColorPalette {
   id: string;
   name: string;
   colors: Color[];
 }
 
-export type ColorFormat = 'hex' | 'rgb' | 'hsl';
+export interface ContrastResult {
+  ratio: number;
+  wcagAA: boolean;
+  wcagAAA: boolean;
+}

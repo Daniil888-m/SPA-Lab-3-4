@@ -1,50 +1,49 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
-    <!-- Глобальная шапка (опционально) -->
-    <nav class="navbar">
-      <div class="logo">🎨 Palette Manager</div>
+    <nav class="main-nav">
+      <h1>ColorTool</h1>
+      <div class="links">
+        <a routerLink="/palettes" routerLinkActive="active">Палитры</a>
+        <a routerLink="/harmonies" routerLinkActive="active">Гармонии</a>
+        <a routerLink="/accessibility" routerLinkActive="active">Доступность</a>
+      </div>
     </nav>
-
-    <!-- Сюда подгружаются страницы (Dashboard, Editor) -->
     <main>
       <router-outlet></router-outlet>
     </main>
   `,
   styles: [
     `
-      :host {
-        display: block;
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        color: #333;
-        background-color: #f9f9f9;
-        min-height: 100vh;
-      }
-
-      .navbar {
-        background: #2c3e50;
+      .main-nav {
+        background: #1e293b;
         color: white;
         padding: 1rem 2rem;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
       }
-
-      .logo {
-        font-size: 1.5rem;
-        font-weight: bold;
+      .links a {
+        color: #cbd5e1;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: 500;
       }
-
+      .links a.active {
+        color: white;
+        border-bottom: 2px solid #3b82f6;
+      }
       main {
-        padding: 0 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
       }
     `,
   ],
 })
-export class AppComponent {
-  title = 'color-palette-manager';
-}
+export class AppComponent {}
